@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Password Generator</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@300;400;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="passgen.css" />
+</head>
+
+<body>
+  <main class="container">
+
+    <section class="card">
+
+      <header class="header">
+        <h1>Password Generator</h1>
+        <p class="subtitle">Generate cryptographically strong passwords</p>
+      </header>
+
+
+      <section class="password-section">
+        <input
+          readonly
+          placeholder="Click Generate"
+          class="display"
+          data-passwordDisplay
+        />
+
+        <button class="copyBtn" data-copy>
+          <span class="tooltip" data-copyMsg>Copied</span>
+          <img src="copy.svg" alt="copy" width="22" />
+        </button>
+      </section>
+
+      <section class="presets">
+        <button data-preset="easy">Easy</button>
+        <button data-preset="strong">Strong</button>
+        <button data-preset="ultra">Ultra</button>
+      </section>
+
+      <section class="input-container">
+
+        <div class="length-container">
+          <p>Password Length</p>
+          <p data-lengthNumber>12</p>
+        </div>
+
+        <input
+          type="range"
+          min="6"
+          max="20"
+          step="1"
+          class="slider"
+          data-lengthSlider
+        />
+
+        <div class="options-grid">
+          <label class="check">
+            <input type="checkbox" id="uppercase" />
+            Uppercase
+          </label>
+
+          <label class="check">
+            <input type="checkbox" id="lowercase" />
+            Lowercase
+          </label>
+
+          <label class="check">
+            <input type="checkbox" id="numbers" />
+            Numbers
+          </label>
+
+          <label class="check">
+            <input type="checkbox" id="symbols" />
+            Symbols
+          </label>
+        </div>
+
+        <div class="strength-container">
+          <span>Strength</span>
+
+          <div class="strength-bar">
+            <div class="strength-fill"></div>
+          </div>
+
+          <span class="strength-text">Weak</span>
+        </div>
+
+        <button class="generateButton">
+          Generate Password
+        </button>
+
+      </section>
+
+    </section>
+
+  </main>
+
+  <script src="passgen.js"></script>
+</body>
+</html>
